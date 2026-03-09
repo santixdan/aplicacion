@@ -1,0 +1,43 @@
+openapi: 3.0.0
+info:
+  title: Credit Evaluation API
+  description: API para evaluar solicitudes de crédito
+  version: 1.0.0
+
+servers:
+  - url: https://credit-api.danys-credit-api.workers.dev
+
+paths:
+  /api/credit/process:
+    post:
+      summary: Procesar solicitud de crédito
+      operationId: processCredit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ticketId:
+                  type: string
+                dni:
+                  type: string
+                monto:
+                  type: number
+                callbackUrl:
+                  type: string
+      responses:
+        "200":
+          description: Resultado de evaluación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ticketId:
+                    type: string
+                  score:
+                    type: number
+                  finalStatus:
+                    type: string
